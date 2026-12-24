@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vista previa: nuevo sitio HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 3.4.0
+Version: 3.5.0
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -67,7 +67,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--accion);text-underline-offset:.22e
 .mitades{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}.mitades img{width:100%;border-radius:var(--r)}.mitades h2+p{margin-top:1.1rem}.oficina figure{margin-bottom:clamp(2rem,4vw,3.5rem)}.oficina figure img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:var(--r)}
 .proyecto{padding-bottom:var(--esp)}.encabezado+.proyecto{padding-top:var(--esp)}.proyecto .ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5.5rem);align-items:center}.proyecto .ancho>div{grid-column:1;grid-row:1}.proyecto figure{grid-column:2}.proyecto figure{overflow:hidden;border-radius:var(--r)}.proyecto img{width:100%;aspect-ratio:3/2;object-fit:cover}.proyecto p{margin-top:1.1rem}.proyecto dl{display:flex;flex-wrap:wrap;gap:1rem 2.25rem;margin:1.5rem 0 .75rem}
 .logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem 1.5rem;margin-bottom:1.5rem}.logos li{display:grid;place-items:center;min-height:92px}.logos img{width:130px;max-height:78px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1);opacity:.8;transition:filter .2s,opacity .2s}.logos li:hover img{filter:none;opacity:1}
-.certificados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.certificado{display:grid;grid-template-columns:110px 1fr;gap:1.5rem;align-items:center;text-decoration:none;color:var(--gris);background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1.25rem;transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.certificado:hover{border-color:var(--accion);transform:translateY(-4px);box-shadow:0 14px 28px -16px #1c0f5166}.certificado img{border:1px solid var(--linea)}.certificado strong{display:block;font-size:1.1875rem;font-weight:600;color:var(--tinta);margin-bottom:.3rem}.certificado em{display:block;margin-top:.6rem;font-style:normal;font-weight:550;color:var(--accion);text-decoration:underline 2px;text-underline-offset:.35em}
+.certificados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.certificado{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto 1fr;gap:.9rem 1.75rem;align-items:start;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1.5rem}.certificado img{grid-row:1/3;width:100%;height:auto;border:1px solid var(--linea)}.certificado p{margin:0;color:var(--gris)}.certificado h3{font-size:1.3rem;line-height:1.2}.cert-titulo p{margin-top:.2rem}
+.cert-datos{display:flex;flex-direction:column;height:100%}.cert-datos dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0 1.25rem;padding-top:1rem;border-top:1px solid var(--linea)}.cert-datos dt{font:400 .9375rem/1.4 var(--textos);letter-spacing:0;color:var(--gris)}.cert-datos dd{margin:0;font-weight:550;color:var(--tinta)}.cert-datos .boton{margin-top:auto;align-self:flex-start;gap:.6rem;min-height:48px;padding:.6rem 1.15rem}
 .herramientas{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}.atajos li{border-top:1px solid var(--linea)}.atajos li:last-child{border-bottom:1px solid var(--linea)}.atajos a{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:center;padding:1rem .25rem;text-decoration:none}.atajos strong{font-weight:600;color:var(--tinta)}.atajos a:hover strong{color:var(--accion)}.atajos span{color:var(--gris);font-size:.9375rem;grid-column:1}.atajos a::after{grid-column:2;grid-row:1/3;margin-right:.4rem}
 
 .novedades li{border-top:1px solid var(--linea)}.novedades li:last-child{border-bottom:1px solid var(--linea)}.novedades a{display:grid;grid-template-columns:11.5rem 1fr;gap:.2rem 1.5rem;padding:1.1rem .25rem;text-decoration:none;color:var(--tinta)}.novedades li,.atajos li{position:relative}.novedades li::before,.atajos li::before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--accion);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}:is(.novedades,.atajos) li:hover::before{transform:none}.novedades :is(h2,h3){transition:transform .35s cubic-bezier(.2,.8,.2,1),color .2s}.novedades a:hover :is(h2,h3){transform:translateX(8px);color:var(--accion)}.novedades :is(h2,h3){overflow-wrap:anywhere;font-size:1.0625rem;line-height:1.4;letter-spacing:0}time,.fecha{color:var(--gris);font-size:.9375rem;line-height:1.6}
@@ -112,7 +113,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 .pliegue.activa>h3 button{padding-left:1rem;transition:background .3s,color .3s}.pliegue.activa>h3 button::after{display:none}.pliegue.activa>h3 button[aria-expanded=true]{color:var(--accion);background:var(--v0);cursor:default}.gris .pliegue.activa>h3 button[aria-expanded=true]{background:var(--v1)}
 .etapa{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem}}
 /* Íconos */
-.ico{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.barra .boton{gap:.5rem}.barra .ico{width:19px;height:19px}.menu-pie a,.indice a{display:inline-flex;align-items:center;gap:.55rem}.menu-pie .ico,.indice .ico{width:19px;height:19px}
+.ico{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.menu-pie a,.indice a{display:inline-flex;align-items:center;gap:.55rem}.menu-pie .ico,.indice .ico{width:19px;height:19px}
 .pliegue .nom{flex:1}.cual,.sigue{display:none}
 /* Selectores en el celular: todas las opciones arriba, con ícono, y el detalle abajo */
 @media (max-width:899px){
@@ -125,8 +126,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 .activa .cual{display:block;margin:0 0 1rem;font:600 1.3rem/1.25 var(--titulos);letter-spacing:-.015em}.cual span{display:block;margin-bottom:.2rem;font:400 .9375rem/1.4 var(--textos);letter-spacing:0;color:var(--gris)}.activa .sigue{display:flex;width:100%;margin-top:1.75rem}}
 @media (max-width:640px){.indice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.indice a{min-height:56px;padding:.5rem .6rem;margin:0;gap:.5rem;font-size:.9375rem;line-height:1.2}}
 @media (max-width:429px){.pliegue.activa:not([data-auto])>h3 button{padding:.5rem .6rem;gap:.5rem;font-size:.9375rem}.pliegue.activa:not([data-auto]) .ico{width:20px;height:20px}}
-@media (max-width:389px){.barra{padding-inline:1rem;gap:.45rem}.barra .boton{gap:.35rem;padding:.5rem .3rem;font-size:.9375rem}}
-@media (max-width:359px){.indice a{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue[data-auto].activa>h3 button{font-size:.8125rem}.pliegue.activa:not([data-auto])>h3 button{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue.activa:not([data-auto]) .nom{flex:none}.barra .boton{font-size:.875rem}.barra .ico{width:17px;height:17px}}
+@media (max-width:359px){.indice a{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue[data-auto].activa>h3 button{font-size:.8125rem}.pliegue.activa:not([data-auto])>h3 button{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue.activa:not([data-auto]) .nom{flex:none}}
 /* Revelado al bajar, solo celular y tablet (las clases las pone js/site.js) */
 @media screen{.por-ver{opacity:0}.por-ver.ve{opacity:1;animation:revela .75s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}figure.por-ver.ve{animation:revela-foto 1s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}}
 @keyframes revela{from{opacity:0;transform:translateY(36px)}}@keyframes revela-foto{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -150,11 +150,11 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 .oficina figure img{aspect-ratio:3/2}}
 @media (max-width:760px),(max-aspect-ratio:1/1){.portada .ancho{min-height:0}.portada-texto{width:auto;padding:2.75rem 0 1rem}.portada .escena{position:relative;inset:auto;aspect-ratio:1/1;max-height:64svh;width:100%;margin-top:-6.5rem;-webkit-mask:linear-gradient(transparent 4%,#000 48%,#000 80%,transparent);mask:linear-gradient(transparent 4%,#000 48%,#000 80%,transparent)}.portada .escena :is(img,video){object-position:50% 40%}}
 @media (max-width:640px){
-.pausa{float:none;display:block;margin-top:.5rem}body{font-size:1rem}.dos,.calculador,.rapida form,.areas{grid-template-columns:minmax(0,1fr)}.rapida form{padding:1.25rem}.rapida .boton,.formulario>.boton,.cierre .boton{width:100%}.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem}.logos li{min-height:76px}.novedades a{grid-template-columns:1fr}.buscador{grid-template-columns:1fr 7rem}.buscador:not(.corto) .boton{grid-column:1/-1}.pie .ancho{grid-template-columns:1fr 1fr}.pie-marca{grid-column:1/-1}.certificado{grid-template-columns:76px 1fr;gap:1rem}.calculador output div{grid-template-columns:2.4rem 1fr}.calculador output small{grid-column:2}
+.pausa{float:none;display:block;margin-top:.5rem}body{font-size:1rem}.dos,.calculador,.rapida form,.areas{grid-template-columns:minmax(0,1fr)}.rapida form{padding:1.25rem}.rapida .boton,.formulario>.boton,.cierre .boton{width:100%}.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem}.logos li{min-height:76px}.novedades a{grid-template-columns:1fr}.buscador{grid-template-columns:1fr 7rem}.buscador:not(.corto) .boton{grid-column:1/-1}.pie .ancho{grid-template-columns:1fr 1fr}.pie-marca{grid-column:1/-1}.certificado{grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto;gap:1.1rem 1rem;align-items:center;padding:1.25rem}.certificado img{grid-row:1}.cert-datos{grid-column:1/-1}.cert-datos .boton{align-self:stretch}.calculador output div{grid-template-columns:2.4rem 1fr}.calculador output small{grid-column:2}
 /* La tabla de medidas pasa a fichas */
 .medidas table,.medidas tbody{display:block}.medidas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.medidas tr{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;border-top:1px solid var(--linea);padding:1.1rem 0}.medidas th[scope=row]{grid-column:1/-1;font-size:1.125rem;padding:0;border:0}.medidas td{display:block;text-align:left;border:0;padding:0;white-space:normal}.medidas td::before{content:attr(data-l);display:block;color:var(--gris);font-size:.875rem}
 /* Barra de contacto siempre a mano */
-.barra{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem;position:fixed;inset:auto 0 0;z-index:15;background:#fff;border-top:1px solid var(--linea);padding:.6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom))}.barra .boton{min-height:48px;padding:.5rem}body:has(.barra){padding-bottom:70px}.barra{transition:transform .2s,visibility .2s}.barra.oculta{transform:translateY(100%);visibility:hidden}.whatsapp{display:none!important}}
+.barra{display:flex;gap:.5rem;position:fixed;inset:auto 0 0;z-index:15;background:#fff;border-top:1px solid var(--linea);padding:.5rem 1.25rem calc(.5rem + env(safe-area-inset-bottom))}.barra .boton{flex:1 1 auto;min-height:44px;gap:.4rem;padding:.3rem;font-size:.875rem;white-space:nowrap}.barra .ico{width:17px;height:17px}body:has(.barra){padding-bottom:62px}.barra{transition:transform .2s,visibility .2s}.barra.oculta{transform:translateY(100%);visibility:hidden}.whatsapp{display:none!important}}
 @media (max-width:360px){.cifras{grid-template-columns:1fr}.segmento label{padding:.5rem .3rem;font-size:.9375rem}}
 .whatsapp{position:fixed;right:1rem;bottom:1rem;z-index:10;display:inline-flex;align-items:center;min-height:48px;background:#0b6b45;color:#fff!important;font-weight:600;padding:.5rem 1.2rem;border-radius:var(--r)}
 @media (forced-colors:active){.boton,.segmento label:has(:checked){border:2px solid}}
@@ -232,12 +232,18 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 
 <section class="bloque"><div class="ancho">
 	<header class="titulo"><h2>Procesos auditados por Bureau Veritas</h2></header>
-	<div class="certificados">	<a class="certificado" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-9001-2022-HLF-1.pdf">
-		<img data-i="6" alt="Certificado ISO 9001:2015 de Bureau Veritas" width="520" height="736">		<span><strong>ISO 9001:2015</strong>Servicios de despachante de aduana, asesoramiento y gestión de comercio exterior. Certificados desde 2011, vigente hasta febrero de 2029.<em>Ver certificado (PDF)</em></span>
-	</a>
-	<a class="certificado" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-27001-2022-1.pdf">
-		<img data-i="7" alt="Certificado ISO/IEC 27001:2022 de Bureau Veritas" width="520" height="736">		<span><strong>ISO/IEC 27001:2022</strong>Seguridad de la información en la gestión y el asesoramiento en comercio internacional. Certificados desde 2023, vigente hasta marzo de 2029.<em>Ver certificado (PDF)</em></span>
-	</a>
+	<div class="certificados">	<article class="certificado">
+		<img data-i="6" alt="Certificado ISO 9001:2015 de Bureau Veritas" width="520" height="736">		<div class="cert-titulo"><h3>ISO 9001:2015</h3><p>Gestión de la calidad</p></div>
+		<div class="cert-datos"><p>Servicios de despachante de aduana, asesoramiento y gestión de comercio exterior.</p>
+			<dl><div><dt>Certificados desde</dt><dd>2011</dd></div><div><dt>Vigente hasta</dt><dd>Febrero de 2029</dd></div></dl>
+			<a class="boton sec" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-9001-2022-HLF-1.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Ver certificado (PDF)<span class="screen-reader-text"> ISO 9001:2015</span></span></a></div>
+	</article>
+	<article class="certificado">
+		<img data-i="7" alt="Certificado ISO/IEC 27001:2022 de Bureau Veritas" width="520" height="736">		<div class="cert-titulo"><h3>ISO/IEC 27001:2022</h3><p>Seguridad de la información</p></div>
+		<div class="cert-datos"><p>Servicio de gestión y asesoramiento en comercio internacional.</p>
+			<dl><div><dt>Certificados desde</dt><dd>2023</dd></div><div><dt>Vigente hasta</dt><dd>Marzo de 2029</dd></div></dl>
+			<a class="boton sec" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-27001-2022-1.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Ver certificado (PDF)<span class="screen-reader-text"> ISO/IEC 27001:2022</span></span></a></div>
+	</article>
 </div>
 </div></section>
 
@@ -287,12 +293,18 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 </div></section>
 <section class="bloque gris"><div class="ancho">
 	<header class="titulo"><h2>Calidad, seguridad y ética</h2></header>
-	<div class="certificados">	<a class="certificado" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-9001-2022-HLF-1.pdf">
-		<img data-i="6" alt="Certificado ISO 9001:2015 de Bureau Veritas" width="520" height="736">		<span><strong>ISO 9001:2015</strong>Servicios de despachante de aduana, asesoramiento y gestión de comercio exterior. Certificados desde 2011, vigente hasta febrero de 2029.<em>Ver certificado (PDF)</em></span>
-	</a>
-	<a class="certificado" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-27001-2022-1.pdf">
-		<img data-i="7" alt="Certificado ISO/IEC 27001:2022 de Bureau Veritas" width="520" height="736">		<span><strong>ISO/IEC 27001:2022</strong>Seguridad de la información en la gestión y el asesoramiento en comercio internacional. Certificados desde 2023, vigente hasta marzo de 2029.<em>Ver certificado (PDF)</em></span>
-	</a>
+	<div class="certificados">	<article class="certificado">
+		<img data-i="6" alt="Certificado ISO 9001:2015 de Bureau Veritas" width="520" height="736">		<div class="cert-titulo"><h3>ISO 9001:2015</h3><p>Gestión de la calidad</p></div>
+		<div class="cert-datos"><p>Servicios de despachante de aduana, asesoramiento y gestión de comercio exterior.</p>
+			<dl><div><dt>Certificados desde</dt><dd>2011</dd></div><div><dt>Vigente hasta</dt><dd>Febrero de 2029</dd></div></dl>
+			<a class="boton sec" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-9001-2022-HLF-1.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Ver certificado (PDF)<span class="screen-reader-text"> ISO 9001:2015</span></span></a></div>
+	</article>
+	<article class="certificado">
+		<img data-i="7" alt="Certificado ISO/IEC 27001:2022 de Bureau Veritas" width="520" height="736">		<div class="cert-titulo"><h3>ISO/IEC 27001:2022</h3><p>Seguridad de la información</p></div>
+		<div class="cert-datos"><p>Servicio de gestión y asesoramiento en comercio internacional.</p>
+			<dl><div><dt>Certificados desde</dt><dd>2023</dd></div><div><dt>Vigente hasta</dt><dd>Marzo de 2029</dd></div></dl>
+			<a class="boton sec" href="https://hlf.com.ar/wp-content/uploads/2025/01/HLF-CUSTOMS-SERVICES-Copia-del-Certificado-ISO-27001-2022-1.pdf"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Ver certificado (PDF)<span class="screen-reader-text"> ISO/IEC 27001:2022</span></span></a></div>
+	</article>
 </div>
 	<ul class="descargas"><li><a href="https://hlf.com.ar/wp-content/uploads/2025/01/Politica-y-Objetivos-de-calidad-HLF-y-CDC-Rev-02-1.pdf">Política de calidad <span>PDF</span></a></li><li><a href="https://hlf.com.ar/wp-content/uploads/2025/01/Politica-de-Seguridad-de-la-Informacion-Rev-01-2.pdf">Política de seguridad de la información <span>PDF</span></a></li><li><a href="https://hlf.com.ar/wp-content/uploads/2022/03/Código_de_Conducta_y_Ética_Profesional-HLF_VERSION_2022.pdf">Código de conducta y ética <span>PDF</span></a></li></ul>
 </div></section>
