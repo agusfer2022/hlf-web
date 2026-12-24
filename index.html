@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vista previa: nuevo sitio HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 3.5.0
+Version: 3.6.0
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -49,7 +49,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:var(--accion);text-underline-offset:.22e
 .escena{position:relative;overflow:hidden;background:var(--noche)}.escena img,.escena video{width:100%;height:100%;object-fit:cover}.escena video{position:absolute;inset:0;opacity:0}.escena video.andando{opacity:1}
 .pausa{float:right;min-height:32px;padding:.1rem 0;border:0;background:none;color:var(--gris);font:inherit;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}.pausa:hover{color:var(--tinta)}.pausa[hidden]{display:none}
 
-.portada{position:relative;background:var(--noche)}.portada .ancho{position:relative;z-index:1;display:flex;align-items:center;min-height:clamp(480px,calc(100svh - 230px),700px)}.portada-texto{width:min(47%,560px);padding:3.5rem 0 5rem}.portada-texto p{font-size:1.1875rem;line-height:1.55;margin:1.4rem 0 1.9rem;color:#e6e2f6;max-width:40ch}
+.portada{position:relative;background:var(--noche)}.portada .ancho{position:relative;z-index:1;display:flex;align-items:center;min-height:clamp(480px,calc(100svh - 230px),700px)}.portada-texto{width:min(47%,560px);padding:3.5rem 0 5rem}.portada-texto p{font-size:1.1875rem;line-height:1.55;margin:1.4rem 0 1.9rem;color:#e6e2f6;max-width:46ch;text-wrap:balance}.portada .acciones{gap:.75rem}
 .portada .escena{position:absolute;inset:0;background:none;-webkit-mask:linear-gradient(90deg,transparent 16%,#000 50%);mask:linear-gradient(90deg,transparent 16%,#000 50%)}.portada .escena :is(img,video){object-position:100% 60%}
 
 /* Consulta rápida */
@@ -126,7 +126,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 .activa .cual{display:block;margin:0 0 1rem;font:600 1.3rem/1.25 var(--titulos);letter-spacing:-.015em}.cual span{display:block;margin-bottom:.2rem;font:400 .9375rem/1.4 var(--textos);letter-spacing:0;color:var(--gris)}.activa .sigue{display:flex;width:100%;margin-top:1.75rem}}
 @media (max-width:640px){.indice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.indice a{min-height:56px;padding:.5rem .6rem;margin:0;gap:.5rem;font-size:.9375rem;line-height:1.2}}
 @media (max-width:429px){.pliegue.activa:not([data-auto])>h3 button{padding:.5rem .6rem;gap:.5rem;font-size:.9375rem}.pliegue.activa:not([data-auto]) .ico{width:20px;height:20px}}
-@media (max-width:359px){.indice a{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue[data-auto].activa>h3 button{font-size:.8125rem}.pliegue.activa:not([data-auto])>h3 button{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue.activa:not([data-auto]) .nom{flex:none}}
+@media (max-width:359px){.portada .acciones{gap:.6rem}.portada .acciones .boton{padding-inline:.95rem}.indice a{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue[data-auto].activa>h3 button{font-size:.8125rem}.pliegue.activa:not([data-auto])>h3 button{flex-direction:column;align-items:flex-start;justify-content:center;gap:.35rem}.pliegue.activa:not([data-auto]) .nom{flex:none}}
 /* Revelado al bajar, solo celular y tablet (las clases las pone js/site.js) */
 @media screen{.por-ver{opacity:0}.por-ver.ve{opacity:1;animation:revela .75s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}figure.por-ver.ve{animation:revela-foto 1s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}}
 @keyframes revela{from{opacity:0;transform:translateY(36px)}}@keyframes revela-foto{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
@@ -148,7 +148,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 .mitades,.proyecto .ancho,.contacto,.herramientas,.cierre .ancho,.area{grid-template-columns:minmax(0,1fr)}.proyecto .ancho>div,.proyecto figure{grid-column:1;grid-row:auto}.cierre .acciones{justify-content:flex-start}.pasos{grid-template-columns:1fr;gap:1.25rem}.cifras{grid-template-columns:1fr 1fr}.logos{grid-template-columns:repeat(4,minmax(0,1fr))}.certificados{grid-template-columns:1fr}
 .rapida form{grid-template-columns:1fr auto}.rapida fieldset{grid-column:1/-1}.con-foto .ancho{min-height:0;padding-bottom:1rem}.con-foto .ancho>*{width:auto}.con-foto>img{position:static;width:100%;height:auto;aspect-ratio:16/9;-webkit-mask:none;mask:none}
 .oficina figure img{aspect-ratio:3/2}}
-@media (max-width:760px),(max-aspect-ratio:1/1){.portada .ancho{min-height:0}.portada-texto{width:auto;padding:2.75rem 0 1rem}.portada .escena{position:relative;inset:auto;aspect-ratio:1/1;max-height:64svh;width:100%;margin-top:-6.5rem;-webkit-mask:linear-gradient(transparent 4%,#000 48%,#000 80%,transparent);mask:linear-gradient(transparent 4%,#000 48%,#000 80%,transparent)}.portada .escena :is(img,video){object-position:50% 40%}}
+@media (max-width:760px),(max-aspect-ratio:1/1){.portada .ancho{min-height:0}.portada h1{font-size:clamp(2rem,10vw,3.4rem)}.portada-texto{width:auto;padding:2.75rem 0 1rem}.portada .escena{position:relative;inset:auto;aspect-ratio:1/1;max-height:64svh;width:100%;margin-top:-6.5rem;-webkit-mask:linear-gradient(transparent 4%,#000 48%,#000 80%,transparent);mask:linear-gradient(transparent 4%,#000 48%,#000 80%,transparent)}.portada .escena :is(img,video){object-position:50% 40%}}
 @media (max-width:640px){
 .pausa{float:none;display:block;margin-top:.5rem}body{font-size:1rem}.dos,.calculador,.rapida form,.areas{grid-template-columns:minmax(0,1fr)}.rapida form{padding:1.25rem}.rapida .boton,.formulario>.boton,.cierre .boton{width:100%}.logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem 1rem}.logos li{min-height:76px}.novedades a{grid-template-columns:1fr}.buscador{grid-template-columns:1fr 7rem}.buscador:not(.corto) .boton{grid-column:1/-1}.pie .ancho{grid-template-columns:1fr 1fr}.pie-marca{grid-column:1/-1}.certificado{grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto;gap:1.1rem 1rem;align-items:center;padding:1.25rem}.certificado img{grid-row:1}.cert-datos{grid-column:1/-1}.cert-datos .boton{align-self:stretch}.calculador output div{grid-template-columns:2.4rem 1fr}.calculador output small{grid-column:2}
 /* La tabla de medidas pasa a fichas */
@@ -171,9 +171,9 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 </div></header><main><div class="pag" id="pag-inicio" hidden>
 <section class="portada oscuro"><div class="ancho">
 	<div class="portada-texto">
-		<h1><span class="pal"><span style="--i:0">Despachantes</span></span> <span class="pal"><span style="--i:1">de</span></span> <span class="pal"><span style="--i:2">aduana</span></span> <span class="pal"><span style="--i:3">desde</span></span> <span class="pal"><span style="--i:4">hace</span></span> <span class="pal"><span style="--i:5">más</span></span> <span class="pal"><span style="--i:6">de</span></span> <span class="pal"><span style="--i:7">50</span></span> <span class="pal"><span style="--i:8">años</span></span></h1>
-		<p>Nos ocupamos de su importación o exportación completa: el costeo, la clasificación, el despacho, el flete y la entrega en destino.</p>
-		<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+		<h1><span class="pal"><span style="--i:0">Su</span></span> <span class="pal"><span style="--i:1">carga,</span></span><br> <span class="pal"><span style="--i:2">de</span></span> <span class="pal"><span style="--i:3">origen</span></span> <span class="pal"><span style="--i:4">a</span></span> <span class="pal"><span style="--i:5">destino</span></span></h1>
+		<p>Despachantes de aduana desde hace más de 50 años.</p>
+		<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 		<a class="boton sec" href="#servicios">Ver servicios</a></div>
 	</div></div>
 	<div class="escena"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" data-ss="0"><img data-i="1" alt="" width="1600" height="900" fetchpriority="high"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="0" data-movil="1"></video></div>
@@ -198,7 +198,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="bloque gris"><div class="ancho">
 	<header class="titulo"><h2>Las etapas de una operación</h2>
 	<p>Qué hacemos nosotros en cada una y qué necesitamos de usted.</p></header>
-	<div class="pliegue" data-pliegue data-auto style="--fin:5"><h3><button type="button" id="inicio-t-etapa-costeo" aria-controls="inicio-p-etapa-costeo" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><span class="nom">Costeo<span class="resto"> y clasificación</span></span></button></h3><div class="panel" id="inicio-p-etapa-costeo" role="region" aria-labelledby="inicio-t-etapa-costeo"><p class="cual"><span>Etapa 1 de 4</span>Costeo y clasificación</p><div class="etapa"><div class="escena"><img data-i="2" alt="" width="1024" height="768"></div><div><p>Estimamos el costo total antes de comprar o vender, definimos la posición arancelaria y le avisamos qué organismos intervienen.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Descripción de la mercadería, con fotos o ficha técnica</li><li>Cantidad, valor y país de origen</li></ul></div></div></div><button type="button" class="boton sec flecha sigue">Siguiente: transporte internacional</button></div><h3><button type="button" id="inicio-t-etapa-transporte" aria-controls="inicio-p-etapa-transporte" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg><span class="nom">Transporte<span class="resto"> internacional</span></span></button></h3><div class="panel" id="inicio-p-etapa-transporte" role="region" aria-labelledby="inicio-t-etapa-transporte"><p class="cual"><span>Etapa 2 de 4</span>Transporte internacional</p><div class="etapa"><div class="escena"><picture><img data-i="3" alt="" width="880" height="660"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="2"></video></div><div><p>Coordinamos el flete, el seguro y el arribo, por mar, aire o tierra.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Factura comercial</li><li>Lista de empaque</li></ul></div></div></div><button type="button" class="boton sec flecha sigue">Siguiente: despacho en aduana</button></div><h3><button type="button" id="inicio-t-etapa-despacho" aria-controls="inicio-p-etapa-despacho" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></svg><span class="nom">Despacho<span class="resto"> en aduana</span></span></button></h3><div class="panel" id="inicio-p-etapa-despacho" role="region" aria-labelledby="inicio-t-etapa-despacho"><p class="cual"><span>Etapa 3 de 4</span>Despacho en aduana</p><div class="etapa"><div class="escena"><picture><img data-i="4" alt="" width="880" height="660"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="3"></video></div><div><p>Presentamos la documentación y seguimos el trámite hasta la liberación de la mercadería.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Documento de transporte</li><li>Certificado de origen, si corresponde</li><li>Autorización electrónica a su despachante</li></ul></div></div></div><button type="button" class="boton sec flecha sigue">Siguiente: entrega en destino</button></div><h3><button type="button" id="inicio-t-etapa-entrega" aria-controls="inicio-p-etapa-entrega" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span class="nom">Entrega<span class="resto"> en destino</span></span></button></h3><div class="panel" id="inicio-p-etapa-entrega" role="region" aria-labelledby="inicio-t-etapa-entrega"><p class="cual"><span>Etapa 4 de 4</span>Entrega en destino</p><div class="etapa"><div class="escena"><picture><img data-i="5" alt="" width="880" height="660"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="4"></video></div><div><p>Llevamos la carga hasta el destino final, también con vehículos propios.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Dirección y horario de recepción</li><li>Persona de contacto en el lugar</li></ul></div></div></div><a class="boton flecha sigue" href="#contacto">Consultar por una operación</a></div></div></div></section>
+	<div class="pliegue" data-pliegue data-auto style="--fin:5"><h3><button type="button" id="inicio-t-etapa-costeo" aria-controls="inicio-p-etapa-costeo" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg><span class="nom">Costeo<span class="resto"> y clasificación</span></span></button></h3><div class="panel" id="inicio-p-etapa-costeo" role="region" aria-labelledby="inicio-t-etapa-costeo"><p class="cual"><span>Etapa 1 de 4</span>Costeo y clasificación</p><div class="etapa"><div class="escena"><img data-i="2" alt="" width="1024" height="768"></div><div><p>Estimamos el costo total antes de comprar o vender, definimos la posición arancelaria y le avisamos qué organismos intervienen.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Descripción de la mercadería, con fotos o ficha técnica</li><li>Cantidad, valor y país de origen</li></ul></div></div></div><button type="button" class="boton sec flecha sigue">Siguiente: transporte internacional</button></div><h3><button type="button" id="inicio-t-etapa-transporte" aria-controls="inicio-p-etapa-transporte" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2"/><path d="M12 9.189V13"/><path d="M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76"/><path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg><span class="nom">Transporte<span class="resto"> internacional</span></span></button></h3><div class="panel" id="inicio-p-etapa-transporte" role="region" aria-labelledby="inicio-t-etapa-transporte"><p class="cual"><span>Etapa 2 de 4</span>Transporte internacional</p><div class="etapa"><div class="escena"><picture><img data-i="3" alt="" width="880" height="660"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="2"></video></div><div><p>Coordinamos el flete, el seguro y el arribo, por mar, aire o tierra.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Factura comercial</li><li>Lista de empaque</li></ul></div></div></div><button type="button" class="boton sec flecha sigue">Siguiente: despacho en aduana</button></div><h3><button type="button" id="inicio-t-etapa-despacho" aria-controls="inicio-p-etapa-despacho" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m9 15 2 2 4-4"/></svg><span class="nom">Despacho<span class="resto"> en aduana</span></span></button></h3><div class="panel" id="inicio-p-etapa-despacho" role="region" aria-labelledby="inicio-t-etapa-despacho"><p class="cual"><span>Etapa 3 de 4</span>Despacho en aduana</p><div class="etapa"><div class="escena"><picture><img data-i="4" alt="" width="880" height="660"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="3"></video></div><div><p>Presentamos la documentación y seguimos el trámite hasta la liberación de la mercadería.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Documento de transporte</li><li>Certificado de origen, si corresponde</li><li>Autorización electrónica a su despachante</li></ul></div></div></div><button type="button" class="boton sec flecha sigue">Siguiente: entrega en destino</button></div><h3><button type="button" id="inicio-t-etapa-entrega" aria-controls="inicio-p-etapa-entrega" aria-expanded="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span class="nom">Entrega<span class="resto"> en destino</span></span></button></h3><div class="panel" id="inicio-p-etapa-entrega" role="region" aria-labelledby="inicio-t-etapa-entrega"><p class="cual"><span>Etapa 4 de 4</span>Entrega en destino</p><div class="etapa"><div class="escena"><picture><img data-i="5" alt="" width="880" height="660"></picture><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video="4"></video></div><div><p>Llevamos la carga hasta el destino final, también con vehículos propios.</p><div class="pide"><h4>Qué necesitamos de usted</h4><ul class="tildes"><li>Dirección y horario de recepción</li><li>Persona de contacto en el lugar</li></ul></div></div></div><a class="boton flecha sigue" href="#contacto">Consultar</a></div></div></div></section>
 
 <section class="bloque oficina"><div class="ancho">
 	<header class="titulo fila"><h2>Hay alguien nuestro donde está su carga</h2>
@@ -259,7 +259,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-servicios" hidden>
@@ -272,7 +272,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-empresa" hidden>
@@ -315,7 +315,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-clientes" hidden>
@@ -336,7 +336,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-novedades" hidden>
@@ -391,7 +391,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-contacto" hidden>
@@ -440,7 +440,7 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota1" hidden>
@@ -470,7 +470,7 @@ Adjuntamos la normativa:</p>
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota2" hidden>
@@ -534,7 +534,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota3" hidden>
@@ -559,7 +559,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota4" hidden>
@@ -586,7 +586,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota5" hidden>
@@ -625,7 +625,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota6" hidden>
@@ -645,7 +645,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota7" hidden>
@@ -748,7 +748,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota8" hidden>
@@ -777,7 +777,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota9" hidden>
@@ -853,7 +853,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota10" hidden>
@@ -892,7 +892,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div><div class="pag" id="pag-nota11" hidden>
@@ -917,7 +917,7 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
 <section class="cierre oscuro"><svg class="globo-fondo" viewBox="136 0 82 72" aria-hidden="true"><path data-esfera="fondo" d=""/></svg><div class="ancho">
 	<div><h2>Cuéntenos qué necesita mover</h2>
 	<p>Con la mercadería, el origen y el destino alcanza para empezar.</p></div>
-	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar por una operación</a>
+	<div class="acciones"><a class="boton flecha" href="#contacto">Consultar</a>
 	<a class="boton sec" href="tel:+5401143432543">Llamar al +54 (011) 4343-2543</a></div>
 </div></section>
 </div></main><footer class="pie"><div class="ancho">
