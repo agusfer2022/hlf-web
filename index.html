@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Vista previa: nuevo sitio HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 3.2.0
+Version: 3.3.0
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -111,6 +111,9 @@ label,legend{font-weight:600}input,select,textarea{font:inherit;color:inherit}in
 .pliegue.activa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:clamp(2rem,5vw,4.5rem);grid-template-rows:repeat(var(--fin),auto) 1fr}.pliegue.activa::after{grid-column:1;grid-row:var(--fin)}.pliegue.activa>h3{grid-column:1}.pliegue.activa>.panel{grid-column:2;grid-row:1/-1;padding:1.1rem 0 0;min-height:17rem}
 .pliegue.activa>h3 button{padding-left:1rem;transition:background .3s,color .3s}.pliegue.activa>h3 button::after{display:none}.pliegue.activa>h3 button[aria-expanded=true]{color:var(--accion);background:var(--v0);cursor:default}.gris .pliegue.activa>h3 button[aria-expanded=true]{background:var(--v1)}
 .etapa{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2rem}}
+/* Revelado al bajar, solo celular y tablet (las clases las pone js/site.js) */
+@media screen{.por-ver{opacity:0}.por-ver.ve{opacity:1;animation:revela .75s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}figure.por-ver.ve{animation:revela-foto 1s var(--d,0ms) cubic-bezier(.2,.8,.2,1) both}}
+@keyframes revela{from{opacity:0;transform:translateY(36px)}}@keyframes revela-foto{from{opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 /* Menú a pantalla completa en celular y tablet */
 @media (min-width:900px) and (max-width:1100px){.pliegue.activa[data-auto]>.panel{min-height:24.5rem!important}}
 @media (min-width:1041px){.sobre .cabecera nav>a:not(.boton),.sobre .idioma a[aria-current]{color:#fff}.sobre .idioma a{color:#cfc8f1}.sobre .cabecera nav .boton{--bf:#fff;--bt:var(--accion);--bb:#fff;--hf:#dfe1ee;--ht:var(--accion);--hb:#dfe1ee}}
@@ -1027,6 +1030,26 @@ o La Dirección Nacional de Reglamentos Técnicos puede requerir información a 
   }
   pb.forEach(function (x) { x.addEventListener('click', function () { quieto = !quieto; try { sessionStorage.setItem('hlf-quieto', quieto ? '1' : '0'); } catch (e) {} aplicar(); }); });
   aplicar();
+
+  /* Celular y tablet: cada bloque se revela una sola vez, al llegar a él. Sin JavaScript o con menos movimiento, todo está a la vista desde el principio */
+  if (!quieto && chica.matches && 'IntersectionObserver' in window) {
+    var faltan = $('main :is(.titulo>*,.bloque h2,.pliegue>h3,.pliegue>.panel:not([hidden]),.cifras>div,.area>*,.fichas>div,.pasos li,.novedades li,.atajos li,.descargas li,.logos:not(.cinta *)>li,.cinta,.certificado,.calculador,.medidas tr,.mitades>*,.proyecto .ancho>div>*,.cierre .ancho>*,figure)').filter(function (x) {
+      if (x.matches('.screen-reader-text') || x.closest('form:not(.calculador),.panel[hidden]') || x.parentNode.closest('.por-ver')) return false;
+      var r = x.getBoundingClientRect(); if (r.height && r.top < innerHeight) return false;
+      x.classList.add('por-ver'); return true;
+    });
+    var listo = function (x) { x.classList.remove('por-ver', 've'); x.style.removeProperty('--d'); };
+    var rev = new IntersectionObserver(function (es) {
+      var n = 0; es.forEach(function (e) {
+        if (!e.isIntersecting) return; var x = e.target; rev.unobserve(x);
+        if (e.boundingClientRect.bottom < 0) { listo(x); return; }
+        x.style.setProperty('--d', Math.min(n++, 5) * 90 + 'ms'); x.classList.add('ve');
+        x.addEventListener('animationend', function f(ev) { if (ev.target === x) { x.removeEventListener('animationend', f); listo(x); } });
+      });
+    }, { rootMargin: '100000px 0px -10% 0px' });
+    faltan.forEach(function (x) { rev.observe(x); });
+    alPausar.push(function () { if (quieto) faltan.forEach(function (x) { rev.unobserve(x); listo(x); }); });
+  }
 
   /* Un solo envío por consulta, y que se note que está enviando */
   $('.formulario').forEach(function (f) {
