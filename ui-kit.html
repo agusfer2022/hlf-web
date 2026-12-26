@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UI kit de HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 6.0
+Version: 6.1
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -450,7 +450,7 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 /* Idioma: chico y en la barra. En escritorio queda dentro del menú */
 @media (min-width:1041px){.cabecera .ancho>.idioma{display:none}}
 @media (max-width:1040px){.cabecera nav .idioma{display:none}.cabecera .ancho>.idioma{position:relative;z-index:2;margin-left:auto}.cabecera .ancho>.idioma a{display:grid;place-items:center;min-width:30px;min-height:44px;padding:0;font-size:.8125rem;letter-spacing:.04em}.cabecera .ancho>.idioma a+a{border:0}.cabecera .ancho>.idioma a[aria-current]{text-decoration:underline 2px;text-underline-offset:.4em}.cabecera .ancho>.modo{margin-left:0}}
-@media (max-width:374px){.abrir b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.abrir b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Etapas en el celular: la línea va entre los círculos, sin tocarlos; se dibuja al llegar y marca hacia dónde sigue */
 @media (max-width:899px){.pliegue[data-auto].activa{--c:52px;--s:8px}.pliegue[data-auto].activa>h3 button .ico{width:var(--c);height:var(--c)}
 .pliegue[data-auto].activa>h3+.panel+h3:is(*,.hecha)::before,.pliegue[data-auto].activa>h3+.panel+h3:is(*,.hecha)::after{top:calc(var(--c)/2 - 1px);right:calc(50% + var(--c)/2 + var(--s));width:calc(100% - var(--c) - 2*var(--s));border-radius:2px}.pliegue[data-auto].activa>h3+.panel+h3::after{transition:transform .35s var(--r,0s) cubic-bezier(.76,0,.24,1)}
@@ -463,6 +463,8 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 @media (max-width:900px){.vitrina .flechas{gap:.5rem}}.area-cab h2{font-size:var(--t-2)!important}
 @media (max-width:640px){.encabezado:not(.con-escena):has(.indice)+.bloque{padding-top:2.25rem}.logos .h-logo small{display:none}.logos .h-logo b{font-size:.8125rem!important;letter-spacing:-.02em;overflow-wrap:normal}.logos .h-logo>span{padding:.25rem 0;max-width:100%}}
 .oficina-fila .titulo{display:block}.oficina-fila .titulo p{margin:.9rem 0 0;padding:0;max-width:34ch;color:var(--gris);font-size:var(--t-4);font-weight:400;line-height:1.5}
+/* Barra del celular: idioma, modo y menú con el mismo aire entre ellos, tamaño parecido y a la misma altura */
+@media (max-width:1040px){.cabecera .ancho{gap:0}.cabecera .ancho>.idioma a{padding-top:3px}.cabecera .ancho>.modo{margin-left:3px}.cabecera .ancho>.abrir{justify-content:center;gap:0;width:44px;min-height:44px;margin-right:-10px;padding:0}.abrir i{width:24px}.abrir i::before{transform:translateY(-7px)}.abrir i::after{transform:translateY(7px)}}
 .k-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.9rem;margin:0 0 2.5rem;padding:0;list-style:none}.k-i li{display:flex;align-items:center;gap:.6rem}.k-n{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linea)}.k-n .ancho{display:flex;gap:1.5rem;align-items:center;min-height:64px;overflow-x:auto}.k-n a{white-space:nowrap;color:var(--tinta);text-decoration:none;padding:.6rem 0;font-weight:500}.k-n a:hover{text-decoration:underline 2px;text-underline-offset:.4em}.k-n svg{flex:none;margin-right:1rem}
 .k-s{padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--linea)}.k-s>.ancho>p{color:var(--gris);margin:.75rem 0 2rem}.k-g{margin-top:2rem}.k-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.25rem;margin-top:.75rem}.k-c span{display:block;height:88px;border-radius:var(--r);border:1px solid #0b10241a;margin-bottom:.6rem}.k-c code{display:block;font:400 .9375rem var(--textos);color:var(--gris)}.k-c p{margin:.15rem 0 0;font-size:.9375rem;line-height:1.4}
 .k-m{display:inline-block;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--linea);font-weight:550}.k-s table th,.k-s table td{text-align:left}.k-t{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2rem;align-items:center;border-top:1px solid var(--linea);padding:1.25rem 0}.k-t p{margin:0;color:var(--gris);font-size:.9375rem;line-height:1.4}
