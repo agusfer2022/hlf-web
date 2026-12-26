@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UI kit de HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 5.7
+Version: 5.8
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -421,16 +421,15 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 @media (max-width:760px),(max-aspect-ratio:1/1){.portada h1{font-size:clamp(2.25rem,11.6vw,4.5rem)}.portada-texto p{font-size:clamp(1.125rem,2.7vw,1.5rem);margin:1.25rem 0 1.75rem}.portada .escena{margin-top:-1.75rem;-webkit-mask:linear-gradient(transparent 5%,#000 20%,#000 80%,transparent);mask:linear-gradient(transparent 5%,#000 20%,#000 80%,transparent)}}
 
 /* Menú del celular: los enlaces arriba, con el globo detrás; abajo una base lisa con contacto e idioma */
-.menu-base{display:contents}.idioma b{font-weight:inherit}.idioma .nom{display:none}
+.menu-base{display:contents}
 @media (max-width:1040px){
 .cabecera nav{padding:84px 0 0}.cabecera nav>a:not(.boton){margin:0 1.25rem;font-size:clamp(1.75rem,min(9vw,5.4svh),3.2rem);padding:clamp(.3rem,1svh,.8rem) 0}
 .menu-base{--o:6;display:grid;gap:.75rem;margin-top:auto;padding:1.1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom));background:var(--v0);border-top:1px solid var(--linea)}
 .cabecera nav .menu-base .boton{order:0;margin:0;min-height:52px;border-radius:var(--r);--bf:var(--accion);--bb:var(--accion);--bt:var(--sobre);--hf:var(--accion-2);--hb:var(--accion-2);--ht:var(--sobre)}
 .menu-pie{order:1;display:grid;grid-template-columns:1.22fr 1fr;gap:0;padding:0}.menu-pie a{display:flex;align-items:center;gap:.65rem;min-height:48px;padding:.25rem 0;font-size:.875rem;line-height:1.35;white-space:nowrap}.menu-pie a+a{padding-left:.9rem;border-left:1px solid var(--linea)}.menu-pie .ico{flex:none;width:21px;height:21px}.menu-pie span{color:var(--gris)}.menu-pie b{display:block;font-size:var(--t-5);font-weight:600;color:var(--accion)}
-.cabecera nav .idioma{order:2;margin:0;padding:3px;display:grid;grid-template-columns:1fr 1fr;background:var(--v1);border-radius:var(--r)}.cabecera nav .idioma a{display:grid;place-items:center;min-height:44px;padding:0;border-radius:calc(var(--r) - 2px);font-size:var(--t-5);font-weight:500;letter-spacing:0;color:var(--tinta)}.cabecera nav .idioma a[aria-current]{background:var(--papel);color:var(--accion);font-weight:600;box-shadow:0 1px 3px #0b102426}.idioma .cod{display:none}.idioma .nom{display:block}
 .cabecera nav .globo-fondo{right:-34vw;bottom:auto;top:24%;width:min(108vw,620px)}}
 @media (max-width:359px){.cabecera nav{padding-top:76px}.cabecera nav>a:not(.boton){font-size:1.625rem}.menu-base{gap:.5rem;padding-block:.75rem}.menu-pie{grid-template-columns:1fr}.menu-pie a{min-height:44px}.menu-pie a+a{padding-left:0;border:0}.menu-pie b{display:none}}
-@media (min-width:600px) and (max-width:1040px){.menu-base{grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem}.menu-pie{grid-template-columns:auto auto}.menu-pie a:first-child{padding-right:.9rem}}
+@media (min-width:600px) and (max-width:1040px){.menu-base{grid-template-columns:1fr 1.4fr;align-items:center;gap:1.5rem}.menu-pie{grid-template-columns:auto auto}.menu-pie a:first-child{padding-right:.9rem}}
 
 /* Novedades: buscador con temas, año y orden. Los temas y las destacadas se deslizan en el celular */
 .encabezado:has(+.con-buscador){padding-bottom:0}mark{background:color-mix(in srgb,var(--marca-t) 18%,transparent);color:inherit;border-radius:2px;padding:0 .08em}
@@ -448,6 +447,10 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 .busca-nov .lista{height:54px;padding-block:.2rem}.busca-nov .lista:has(small)>span{line-height:1.25}
 .mas:not(:has(a)){display:none}.lista-op [role=option] small+.ico{margin-left:.5rem}
 @media (max-width:760px){.estado{flex-wrap:nowrap;justify-content:space-between}.estado .activo{display:none}}
+/* Idioma: chico y en la barra. En escritorio queda dentro del menú */
+@media (min-width:1041px){.cabecera .ancho>.idioma{display:none}}
+@media (max-width:1040px){.cabecera nav .idioma{display:none}.cabecera .ancho>.idioma{position:relative;z-index:2;margin-left:auto}.cabecera .ancho>.idioma a{display:grid;place-items:center;min-width:30px;min-height:44px;padding:0;font-size:.8125rem;letter-spacing:.04em}.cabecera .ancho>.idioma a+a{border:0}.cabecera .ancho>.idioma a[aria-current]{text-decoration:underline 2px;text-underline-offset:.4em}.cabecera .ancho>.modo{margin-left:0}}
+@media (max-width:374px){.abrir b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .k-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.9rem;margin:0 0 2.5rem;padding:0;list-style:none}.k-i li{display:flex;align-items:center;gap:.6rem}.k-n{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linea)}.k-n .ancho{display:flex;gap:1.5rem;align-items:center;min-height:64px;overflow-x:auto}.k-n a{white-space:nowrap;color:var(--tinta);text-decoration:none;padding:.6rem 0;font-weight:500}.k-n a:hover{text-decoration:underline 2px;text-underline-offset:.4em}.k-n svg{flex:none;margin-right:1rem}
 .k-s{padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--linea)}.k-s>.ancho>p{color:var(--gris);margin:.75rem 0 2rem}.k-g{margin-top:2rem}.k-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.25rem;margin-top:.75rem}.k-c span{display:block;height:88px;border-radius:var(--r);border:1px solid #0b10241a;margin-bottom:.6rem}.k-c code{display:block;font:400 .9375rem var(--textos);color:var(--gris)}.k-c p{margin:.15rem 0 0;font-size:.9375rem;line-height:1.4}
 .k-m{display:inline-block;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--linea);font-weight:550}.k-s table th,.k-s table td{text-align:left}.k-t{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2rem;align-items:center;border-top:1px solid var(--linea);padding:1.25rem 0}.k-t p{margin:0;color:var(--gris);font-size:.9375rem;line-height:1.4}
