@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UI kit de HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 6.3
+Version: 6.4
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -161,7 +161,7 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 /* La tabla de medidas pasa a fichas */
 .medidas table,.medidas tbody{display:block}.medidas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media (hover:hover){.medidas tbody tr:hover{background:none}}.medidas tr{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;border-top:1px solid var(--linea);padding:1.1rem 0}.medidas th[scope=row]{grid-column:1/-1;font-size:var(--t-4);padding:0;border:0}.medidas td{display:block;text-align:left;border:0;padding:0;white-space:normal}.medidas td::before{content:attr(data-l);display:block;color:var(--gris);font-size:var(--t-6)}
 /* Barra de contacto siempre a mano */
-.barra{display:flex;gap:.5rem;position:fixed;inset:auto 0 0;z-index:15;background:var(--papel);border-top:1px solid var(--linea);padding:.5rem 1.25rem calc(.5rem + env(safe-area-inset-bottom))}.barra .boton{flex:1 1 auto;min-height:44px;gap:.4rem;padding:.3rem;font-size:var(--t-6);white-space:nowrap}.barra .ico{width:17px;height:17px}body:has(.barra){padding-bottom:62px}.barra{transition:transform .2s,visibility .2s}.barra.oculta{transform:translateY(100%);visibility:hidden}.whatsapp{display:none!important}}
+.barra{display:flex;gap:.5rem;position:fixed;inset:auto 0 0;z-index:15;background:var(--papel);border-top:1px solid var(--linea);padding:.5rem 1.25rem calc(.5rem + env(safe-area-inset-bottom))}.barra .boton{flex:1 1 auto;min-height:44px;gap:.4rem;padding:.3rem;font-size:var(--t-6);white-space:nowrap}.barra .ico{width:17px;height:17px}body:has(.barra){padding-bottom:62px}.barra{transition:transform .35s var(--curva),visibility .35s}.barra-x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-.9rem;padding:0;border:0;background:none;color:var(--gris);cursor:pointer}.barra .barra-x .ico{width:20px;height:20px}.barra:is(.oculta,.cerrada){transform:translateY(100%);visibility:hidden}.whatsapp{display:none!important}}
 @media (max-width:360px){.segmento label{padding:.5rem .3rem;font-size:var(--t-6)}}
 .whatsapp{position:fixed;right:1rem;bottom:1rem;z-index:10;display:grid;place-items:center;width:56px;height:56px;background:#0b6b45;color:#fff;border-radius:var(--r)}.whatsapp svg{width:28px;fill:currentColor}.whatsapp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (forced-colors:active){.boton,.segmento label:has(:checked){border:2px solid}}
@@ -472,6 +472,8 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 @media (max-width:760px){.con-buscador .novedades a{gap:.15rem;padding:.8rem 0}.con-buscador .novedades h3{font-size:var(--t-5);line-height:1.35;text-wrap:wrap}.con-buscador .nov-anio+.nov-anio{margin-top:1.75rem}.con-buscador .nov-anio>h2{padding-bottom:.6rem}.mas{margin-top:1.5rem;gap:.75rem}}
 /* Cambio de modo: se abre en círculo desde el ícono */
 .cambia-modo .cabecera{view-transition-name:none}.cambia-modo::view-transition-old(root){animation:none;mix-blend-mode:normal}.cambia-modo::view-transition-new(root){animation:modo-abre .75s cubic-bezier(.6,0,.2,1) both;mix-blend-mode:normal}@keyframes modo-abre{from{clip-path:circle(0 at var(--mx) var(--my))}to{clip-path:circle(var(--mr) at var(--mx) var(--my))}}
+/* Celulares angostos: la X entra sin apretar los botones y el nombre del área no pisa la ilustración */
+@media (max-width:374px){.barra{gap:.4rem}.barra .boton .ico{display:none}.area-cab{grid-template-columns:minmax(0,1fr) 88px}.area-cab.area-cab h2{font-size:1.5rem!important}.area-cab.area-cab img{width:88px;height:auto}}
 .k-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.9rem;margin:0 0 2.5rem;padding:0;list-style:none}.k-i li{display:flex;align-items:center;gap:.6rem}.k-n{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linea)}.k-n .ancho{display:flex;gap:1.5rem;align-items:center;min-height:64px;overflow-x:auto}.k-n a{white-space:nowrap;color:var(--tinta);text-decoration:none;padding:.6rem 0;font-weight:500}.k-n a:hover{text-decoration:underline 2px;text-underline-offset:.4em}.k-n svg{flex:none;margin-right:1rem}
 .k-s{padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--linea)}.k-s>.ancho>p{color:var(--gris);margin:.75rem 0 2rem}.k-g{margin-top:2rem}.k-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.25rem;margin-top:.75rem}.k-c span{display:block;height:88px;border-radius:var(--r);border:1px solid #0b10241a;margin-bottom:.6rem}.k-c code{display:block;font:400 .9375rem var(--textos);color:var(--gris)}.k-c p{margin:.15rem 0 0;font-size:.9375rem;line-height:1.4}
 .k-m{display:inline-block;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--linea);font-weight:550}.k-s table th,.k-s table td{text-align:left}.k-t{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2rem;align-items:center;border-top:1px solid var(--linea);padding:1.25rem 0}.k-t p{margin:0;color:var(--gris);font-size:.9375rem;line-height:1.4}
@@ -620,6 +622,17 @@ Error generating stack: `+e.message+`
   /* Barra de contacto del celular: aparece cuando ya no se ven los botones de la portada */
   var barra = document.querySelector('.barra'), port = document.querySelector('.rapida');
   if (barra && port && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { barra.classList.toggle('oculta', e[0].isIntersecting); }, { rootMargin: '0px 0px 100000px 0px' }).observe(port);
+
+  /* La X cierra las acciones; vuelven después de recorrer una pantalla, para no tapar la lectura */
+  var cierra = barra && barra.querySelector('.barra-x');
+  if (cierra) cierra.addEventListener('click', function () {
+    var y = scrollY, suma = 0;
+    barra.classList.add('cerrada'); cierra.blur();
+    addEventListener('scroll', function f() {
+      suma += Math.abs(scrollY - y); y = scrollY;
+      if (suma >= innerHeight) { removeEventListener('scroll', f); barra.classList.remove('cerrada'); }
+    }, { passive: true });
+  });
 
   /* Al bajar, la barra se achica y el logo se vuelve globo, da una vuelta y vuelve a ser el logo completo */
   var cabecera = document.querySelector('.cabecera'), marca = cabecera && cabecera.querySelector('.marca'), planeta;
