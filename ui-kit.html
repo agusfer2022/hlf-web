@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UI kit de HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 6.8
+Version: 6.9
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -499,6 +499,10 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 @media (min-width:1041px){.cabecera nav{gap:clamp(1.05rem,2vw,2rem)}.menu-base{position:relative;display:flex;align-items:center;align-self:stretch;padding-left:clamp(.6rem,1vw,1rem)}.menu-base::before{content:"";position:absolute;left:0;top:50%;width:1px;height:20px;margin-top:-10px;background:var(--linea)}.cabecera nav .idioma a{padding-inline:.4rem}.cabecera nav .modo{width:40px;margin:0 .6rem 0 .1rem}.modo .ico{width:20px;height:20px}}
 /* Sugerencias a todo el ancho: fecha a la derecha y botón del tamaño de su texto */
 @media (min-width:761px){.sugiere{padding:1.5rem}.sugiere a{display:flex;justify-content:space-between;align-items:baseline;gap:2rem}.sugiere a small{flex:none;margin:0}.sugiere .todas{width:auto;padding-inline:1.5rem}}
+/* Cómo se cambia de despachante: un caso en tres escenas. Número grande y línea hasta el paso siguiente */
+.pasos-caso{counter-reset:p;grid-template-columns:repeat(3,minmax(0,1fr))}.pasos-caso li{counter-increment:p}.pasos-caso .reg-txt{display:flex;flex-direction:column;flex:1}.pasos-caso .reg-txt::before{content:counter(p);margin-bottom:.75rem;color:var(--marca-t);font:700 2.5rem/1 var(--titulos);letter-spacing:-.04em}.pasos-caso .en-caso{margin-top:auto;padding-top:1.25rem;color:var(--tinta)}.en-caso b{display:block;padding-top:1rem;border-top:1px solid var(--linea);color:var(--gris);font-size:var(--t-mini);font-weight:600}
+/* Las tablas para lectores de pantalla no ensanchan la página en celulares chicos */
+.reporte{position:relative;overflow:clip}
 .k-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.9rem;margin:0 0 2.5rem;padding:0;list-style:none}.k-i li{display:flex;align-items:center;gap:.6rem}.k-n{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linea)}.k-n .ancho{display:flex;gap:1.5rem;align-items:center;min-height:64px;overflow-x:auto}.k-n a{white-space:nowrap;color:var(--tinta);text-decoration:none;padding:.6rem 0;font-weight:500}.k-n a:hover{text-decoration:underline 2px;text-underline-offset:.4em}.k-n svg{flex:none;margin-right:1rem}
 .k-s{padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--linea)}.k-s>.ancho>p{color:var(--gris);margin:.75rem 0 2rem}.k-g{margin-top:2rem}.k-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.25rem;margin-top:.75rem}.k-c span{display:block;height:88px;border-radius:var(--r);border:1px solid #0b10241a;margin-bottom:.6rem}.k-c code{display:block;font:400 .9375rem var(--textos);color:var(--gris)}.k-c p{margin:.15rem 0 0;font-size:.9375rem;line-height:1.4}
 .k-m{display:inline-block;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--linea);font-weight:550}.k-s table th,.k-s table td{text-align:left}.k-t{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2rem;align-items:center;border-top:1px solid var(--linea);padding:1.25rem 0}.k-t p{margin:0;color:var(--gris);font-size:.9375rem;line-height:1.4}
