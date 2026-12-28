@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UI kit de HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 7.2
+Version: 7.3
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -177,12 +177,12 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 .ancho{width:min(1360px,100% - 5rem)}.cabecera{--alto:64px}.cabecera .ancho{width:100%;max-width:none;padding:0 0 0 clamp(1.5rem,2.6vw,3rem);gap:2rem}.baja .cabecera .ancho{height:56px}
 .cabecera nav{align-self:stretch;position:relative;flex:1;justify-content:flex-end;gap:clamp(1.5rem,3vw,3.5rem)}
 .cabecera nav .nv.nv{display:flex;align-items:center;align-self:stretch;padding:0;font:600 var(--t-menu)/1.25 var(--textos);letter-spacing:.07em;text-transform:uppercase}
-.cabecera nav .nv>span{display:block;overflow:hidden}.cabecera nav .nv b{position:relative;display:block;transition:transform .42s cubic-bezier(.6,0,.2,1)}.cabecera nav .nv b::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:140%}
+.cabecera nav .nv>span{display:block;overflow:hidden}.cabecera nav .nv b{position:relative;display:block}
 .guia{position:absolute;right:0;bottom:9px;width:0;height:8px;opacity:0;pointer-events:none;transition:transform .7s var(--blando),width .5s var(--curva),opacity .25s}
 .idioma a{font-size:var(--t-menu);letter-spacing:.06em;padding:.8rem .45rem;transition:color .2s}@media (hover:hover){.idioma a:hover{color:var(--tinta)}}
 .cabecera nav .boton{align-self:stretch;min-height:0;padding:0 1.5rem;border:0;border-radius:0;font-size:var(--t-menu);font-weight:650;letter-spacing:.075em;text-transform:uppercase;--bf:var(--marca);--bb:var(--marca);--bt:#fff;--ht:#fff;--hf:var(--noche);--hb:var(--noche)}
 }
-@media (min-width:1041px) and (hover:hover) and (prefers-reduced-motion:no-preference){.cabecera nav .nv:hover b{transform:translateY(-140%)}}
+@media (min-width:1041px){.cabecera nav .nv.nv{transition:color .3s ease}.cabecera nav .abre .nv.nv{color:var(--marca-t)}}@media (min-width:1041px) and (hover:hover){.cabecera nav .nv.nv:hover{color:var(--marca-t)}}
 @media (max-width:1040px){.guia{display:none}.cabecera nav .boton{font-size:var(--t-5);--bf:var(--marca);--bb:var(--marca);--bt:#fff;--ht:#fff;--hf:var(--noche);--hb:var(--noche)}}
 
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.pasos{position:relative}.pasos::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:left;animation:avanza linear both;animation-timeline:view();animation-range:entry 60% cover 55%}@keyframes avanza{to{transform:none}}}}
