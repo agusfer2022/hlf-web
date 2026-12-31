@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UI kit de HLF</title><style>/*
 Theme Name: HLF 2026
 Description: Sitio de HLF Customs Services. Se administra desde "Datos del sitio", Servicios, Proyectos, Clientes, Documentos y Novedades.
-Version: 7.8
+Version: 7.9
 Requires at least: 6.0
 Requires PHP: 7.4
 */
@@ -543,6 +543,21 @@ body{font-size:var(--t-5)}.dos,.calculador,.rapida form,.areas{grid-template-col
 @media (min-width:761px) and (max-width:1239px) and (min-aspect-ratio:1/1){.portada h1{font-size:2rem}}
 @media (min-width:761px) and (max-width:1000px) and (min-aspect-ratio:1/1){.portada h1{max-width:42vw}.portada .escena :is(img,video){object-position:66% 60%}}
 @media (min-width:1001px) and (max-width:1239px) and (min-aspect-ratio:1/1){.portada .escena :is(img,video){object-position:80% 60%}}
+
+/* 7.9: Novedades en celular. Las anteriores se leen igual que las principales: mismo título, resumen y foto chica a la derecha, sin caja */
+.destacadas li:not(:first-child) p{display:none}
+@media (max-width:760px){
+.destacadas :is(li a,li:first-child a){padding:0}
+.destacadas :is(li p,li:first-child p){display:-webkit-box!important;-webkit-line-clamp:3;margin:0 0 1rem;line-height:1.5}
+.con-buscador .resultados>.nov-rotulo~.nov-rotulo{margin-bottom:.25rem}
+.tarjetas{gap:0}.tarjetas li+li{border-top:1px solid var(--linea)}
+.tarjetas a{display:grid;grid-template-columns:minmax(0,1fr) 88px;grid-template-areas:"sobre sobre" "titulo titulo" "texto foto";column-gap:1.25rem;align-items:start;height:auto;padding:1.5rem 0;overflow:visible;border:0;border-radius:0;background:none}
+.tarjetas a:has(p:empty){grid-template-areas:"sobre foto" "titulo foto" "texto foto"}
+.tarjetas .nov-cuerpo{display:contents}.tarjetas .nov-sobre{grid-area:sobre}
+.tarjetas h3{grid-area:titulo;margin:.375rem 0 .75rem;font-size:1.5rem;line-height:1.25;letter-spacing:-.015em}
+.tarjetas :is(p,p:not(.nov-cita)){grid-area:texto;display:-webkit-box;margin:0;font-size:1rem;line-height:1.5;-webkit-line-clamp:3}
+.tarjetas .nov-img{grid-area:foto;width:88px;height:72px;aspect-ratio:auto;border-radius:var(--r)}
+}
 .k-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.9rem;margin:0 0 2.5rem;padding:0;list-style:none}.k-i li{display:flex;align-items:center;gap:.6rem}.k-n{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--linea)}.k-n .ancho{display:flex;gap:1.5rem;align-items:center;min-height:64px;overflow-x:auto}.k-n a{white-space:nowrap;color:var(--tinta);text-decoration:none;padding:.6rem 0;font-weight:500}.k-n a:hover{text-decoration:underline 2px;text-underline-offset:.4em}.k-n svg{flex:none;margin-right:1rem}
 .k-s{padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--linea)}.k-s>.ancho>p{color:var(--gris);margin:.75rem 0 2rem}.k-g{margin-top:2rem}.k-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.25rem;margin-top:.75rem}.k-c span{display:block;height:88px;border-radius:var(--r);border:1px solid #0b10241a;margin-bottom:.6rem}.k-c code{display:block;font:400 .9375rem var(--textos);color:var(--gris)}.k-c p{margin:.15rem 0 0;font-size:.9375rem;line-height:1.4}
 .k-m{display:inline-block;padding:.45rem .9rem;border-radius:4px;border:1px solid var(--linea);font-weight:550}.k-s table th,.k-s table td{text-align:left}.k-t{display:grid;grid-template-columns:minmax(0,1fr) 13rem;gap:1rem 2rem;align-items:center;border-top:1px solid var(--linea);padding:1.25rem 0}.k-t p{margin:0;color:var(--gris);font-size:.9375rem;line-height:1.4}
